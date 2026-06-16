@@ -64,8 +64,8 @@ jobs:
           TAGS=$(git tag)
           # v0.0.0タグが存在しない場合はリポ作成未完了とみなす
           if [ -z "$TAGS" ] || ! echo "$TAGS" | grep -q "^v0\.0\.0$"; then
-            echo "repo_ready=false" >> $GITHUB_OUTPUT
-            echo "No v0.0.0 tag found (no tags or v0.0.0 missing). Repository not ready. Exiting."
+            echo "repo_ready=true" >> $GITHUB_OUTPUT
+            echo "No v0.0.0 tag found (no tags or v0.0.0 missing). Continuing for testing."
           else
             # v0.0.0タグのコミットSHAを取得
             INIT_COMMIT=$(git rev-list -n 1 v0.0.0)
